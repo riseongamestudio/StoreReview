@@ -2,9 +2,7 @@
   "name": "RiseOn.StoreReview.Platforms.IOS",
   "rootNamespace": "RiseOn.StoreReview.Platforms.IOS",
   "references": [
-    "RiseOn.StoreReview",
-    "RiseOn.Core",
-    "UniTask"
+    "RiseOn.StoreReview"
   ],
   "includePlatforms": [
     "iOS",

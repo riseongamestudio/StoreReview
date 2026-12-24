@@ -20,11 +20,11 @@ Package `com.riseon.storereview`, namespace `RiseOn.StoreReview`.
 |---|---|---|
 | Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
 | [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Every RiseOn package requires it |
-| `com.riseon.core` | Automatic, RiseOn registry | Keeps App Open ads away when the player comes back from the store |
-| `com.riseon.core.platformkit` | Automatic, RiseOn registry | The stand-in card in the Editor |
-| `com.cysharp.unitask` | Automatic, OpenUPM registry | App Store lookup |
+| `com.riseon.core` | Automatic, RiseOn registry | Results |
+| `com.riseon.platform` | Automatic, RiseOn registry | The game's store page, and the Editor's stand-in screens |
+| `com.cysharp.unitask` | Automatic, OpenUPM registry | Async API |
 | `com.google.external-dependency-manager` | Automatic, OpenUPM registry | Adds Google Play's in-app review library to Android builds |
-| `com.unity.modules.androidjni`, `com.unity.modules.jsonserialize`, `com.unity.modules.unitywebrequest` | Automatic, built into Unity | Android bridge and App Store lookup |
+| `com.unity.modules.androidjni`, `com.unity.modules.uielements` | Automatic, built into Unity | Android bridge and the Editor's stand-in card |
 
 The `ODIN_INSPECTOR_4_1` scripting symbol must be defined.
 
@@ -40,7 +40,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.google", "com.cysharp", "com.annulusgames"] }
   ],
   "dependencies": {
-    "com.riseon.storereview": "1.0.0"
+    "com.riseon.storereview": "1.1.0"
   }
 }
 ```
@@ -58,7 +58,7 @@ The package has no settings and needs no setup.
 |---|---|---|
 | `Request` | Google Play's in-app review | StoreKit's `AppStore.requestReview(in:)` |
 | How often the card can show | A quota that Google does not publish; asking again within about a month may show nothing | At most 3 times in 365 days; a player who already rated sees it again only for a new version after 365 days |
-| `OpenStorePage` | The game's Google Play page | The game's App Store page, on the review form |
+| `OpenStorePage` | The game's Google Play page | The game's App Store page, over the game |
 
 `Request` only asks. The store decides whether the card shows, and never tells the game whether it did or what the player answered. Do not make anything wait for a review.
 
@@ -86,7 +86,7 @@ Sources: [Google Play in-app reviews](https://developer.android.com/guide/playco
 
 | Where | What `Request` does |
 |---|---|
-| Editor | Shows a stand-in dialog, so the moment can be judged in Play mode |
+| Editor | Shows a stand-in of the build target's own card, in the Editor's light or dark theme. It sends nothing |
 | iOS build from Xcode | Always shows the card; a rating cannot be submitted |
 | TestFlight | Never shows the card |
 | Android build from Google Play's internal testing track | Shows the card without the quota |
@@ -94,7 +94,7 @@ Sources: [Google Play in-app reviews](https://developer.android.com/guide/playco
 
 On Android the card also needs the device's primary account to be the one selected in Google Play, without a review of the game yet.
 
-On iOS, `OpenStorePage` finds the page by the bundle identifier, so it works once the game is on sale. Before that it logs a warning.
+On iOS, `OpenStorePage` finds the page by the bundle identifier, so it works once the game is on sale. Before that it logs a warning. In the Editor it shows a stand-in of the store page.
 
 ## Quick start
 

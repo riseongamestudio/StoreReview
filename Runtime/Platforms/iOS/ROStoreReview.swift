@@ -8,10 +8,3 @@ public func ROStoreReviewRequest() {
         AppStore.requestReview(in: scene)
     }
 }
-
-/// The caller frees the result.
-@_cdecl("ROStoreReviewRegion")
-public func ROStoreReviewRegion() -> UnsafeMutablePointer<CChar>? {
-    guard let region = (Locale.current as NSLocale).object(forKey: .countryCode) as? String else { return nil }
-    return strdup(region)
-}

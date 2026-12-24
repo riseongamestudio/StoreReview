@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   release:
-    uses: riseongamestudio/upm/.github/workflows/pack-release.yml@bae10947c1a0f1efc5a6918e81cc2c3506fb88f1
+    uses: riseongamestudio/upm/.github/workflows/pack-release.yml@535f3869b14363da010ac6d194025efe83ba8766
     with:
-      tooling-sha: bae10947c1a0f1efc5a6918e81cc2c3506fb88f1
+      tooling-sha: 535f3869b14363da010ac6d194025efe83ba8766
     secrets: inherit

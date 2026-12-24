@@ -1,17 +1,23 @@
-﻿using RiseOn.Core.PlatformKit;
+﻿using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace RiseOn.StoreReview.Platforms.Editor {
-    /// <summary>Shows where the game asks, in Play mode.</summary>
+    /// <summary>Shows the build target's rating card in Play mode, every time the game asks; the stores show theirs far less often.</summary>
     internal sealed class StoreReviewPlatformEditor : IStoreReviewPlatform {
+        private bool showing;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Install() { StoreReviewSdk.Platform = new StoreReviewPlatformEditor(); }
+        private static void Install() { StoreReviewSdk.Installed = new StoreReviewPlatformEditor(); }
 
-        public void Request() { Show("Rating card", "On a device the store may show its rating card now. It decides on its own whether to."); }
-        public void OpenStorePage() { Show("Store page", "On a device the game's store page opens now."); }
+        public void Request() {
+            // Nobody can answer in batch mode.
+            if (!showing && !Application.isBatchMode) Show().Forget();
+        }
 
-        private static void Show(string title, string message) {
-            PlatformAlert.Show(new PlatformAlertRequest(title, message, new[] { new PlatformAlertAction("OK") }));
+        private async UniTaskVoid Show() {
+            showing = true;
+            await new RatingStandIn().ShowAsync();
+            showing = false;
         }
     }
 }

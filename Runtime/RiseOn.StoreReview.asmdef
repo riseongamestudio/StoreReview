@@ -1,7 +1,11 @@
 {
   "name": "RiseOn.StoreReview",
   "rootNamespace": "RiseOn.StoreReview",
-  "references": [],
+  "references": [
+    "RiseOn.Platform",
+    "UniTask",
+    "RiseOn.Core"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

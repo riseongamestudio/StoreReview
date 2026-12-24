@@ -17,7 +17,7 @@ namespace RiseOn.StoreReview.Platforms.Android {
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Install() {
-            if (Application.platform is RuntimePlatform.Android) StoreReviewSdk.Platform = new StoreReviewPlatformAndroid();
+            if (Application.platform is RuntimePlatform.Android) StoreReviewSdk.Installed = new StoreReviewPlatformAndroid();
         }
 
         public void Request() {
@@ -25,13 +25,6 @@ namespace RiseOn.StoreReview.Platforms.Android {
             using var activity = Activity;
             // The card is a screen of Google Play over the game.
             bridge.CallStatic("request", activity, new Listener(PlannedLeave.Begin()));
-        }
-
-        public void OpenStorePage() {
-            PlannedLeave.Next();
-            using var bridge   = new AndroidJavaClass(BridgeClass);
-            using var activity = Activity;
-            if (!bridge.CallStatic<bool>("openStorePage", activity)) Debug.LogWarning($"{nameof(StoreReviewSdk)}: this device has no app that opens the game's Google Play page.");
         }
 
         [Preserve]

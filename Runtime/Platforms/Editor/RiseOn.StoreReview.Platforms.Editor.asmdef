@@ -3,7 +3,9 @@
   "rootNamespace": "RiseOn.StoreReview.Platforms.Editor",
   "references": [
     "RiseOn.StoreReview",
-    "RiseOn.Core.PlatformKit"
+    "RiseOn.Platform",
+    "RiseOn.Platform.Platforms.Editor",
+    "UniTask"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
