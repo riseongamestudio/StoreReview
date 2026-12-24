@@ -1,0 +1,22 @@
+{
+  "name": "RiseOn.StoreReview.Platforms.Android",
+  "rootNamespace": "RiseOn.StoreReview.Platforms.Android",
+  "references": [
+    "RiseOn.StoreReview",
+    "RiseOn.Core"
+  ],
+  "includePlatforms": [
+    "Android",
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

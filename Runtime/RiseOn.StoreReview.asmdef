@@ -1,0 +1,16 @@
+{
+  "name": "RiseOn.StoreReview",
+  "rootNamespace": "RiseOn.StoreReview",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

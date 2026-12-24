@@ -1,0 +1,20 @@
+{
+  "name": "RiseOn.StoreReview.Platforms.Editor",
+  "rootNamespace": "RiseOn.StoreReview.Platforms.Editor",
+  "references": [
+    "RiseOn.StoreReview",
+    "RiseOn.Core.PlatformKit"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1",
+    "UNITY_EDITOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

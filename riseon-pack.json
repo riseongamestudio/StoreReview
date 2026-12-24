@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/PackageTemplate",
+  "repository": "riseongamestudio/StoreReview",
+  "description": "Asks players to rate the game with the App Store's and Google Play's own rating card.",
   "packages": [
     {
-      "name": "com.riseon.packagename",
+      "name": "com.riseon.storereview",
       "path": ".",
-      "namespace": "RiseOn.PackageName"
+      "namespace": "RiseOn.StoreReview"
     }
-  ],
-  "description": "A starter package template for RiseOn Unity packages."
+  ]
 }
