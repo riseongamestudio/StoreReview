@@ -1,5 +1,9 @@
 # Change log
 
+## [1.1.1] - 2026-12-31
+
+- The Editor rating card uses the measured iOS glass and pill contrast; Android keeps the Google Play review flow.
+
 ## [1.1.0] - 2026-12-24
 
 - On iOS `OpenStorePage` opens the App Store page over the game, so closing it returns to the game at once. Before, it left for the App Store, on the review form.

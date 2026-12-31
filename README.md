@@ -40,7 +40,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.google", "com.cysharp", "com.annulusgames"] }
   ],
   "dependencies": {
-    "com.riseon.storereview": "1.1.0"
+    "com.riseon.storereview": "1.1.1"
   }
 }
 ```
@@ -131,3 +131,5 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT; see [LICENSE.md](LICENSE.md).
+
+The Editor card follows the supplied iOS 26 rating capture and [Google's published in-app review flow](https://developer.android.com/guide/playcore/in-app-review). All ratings remain simulated.

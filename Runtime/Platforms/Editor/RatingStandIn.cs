@@ -12,6 +12,8 @@ namespace RiseOn.StoreReview.Platforms.Editor {
         private bool submitted;
 
         protected override Place Position => Look.IsIOS ? Place.Center : Place.Bottom;
+        protected override Color Background => !Look.IsIOS ? Look.Page : Look.IsDark ? PlatformLook.Clear(.14f, .94f, .04f) : PlatformLook.Clear(1, .79f, .08f);
+        protected override float Dim => Look.IsIOS ? Look.IsDark ? .4f : .2f : .6f;
         protected override void Back() { Close(); }
         protected override VisualElement Draw() => Look.IsIOS ? DrawApple() : DrawGoogle();
 
@@ -31,10 +33,10 @@ namespace RiseOn.StoreReview.Platforms.Editor {
             var card = Column(about, rule, row);
             Pad(card, 16, 16);
             if (stars == 0) {
-                card.Add(Button("Not Now", 17, Look.Ink, Look.Button, 52, 26, Close));
+                card.Add(Button("Not Now", 17, Look.Ink, IOSPill, 52, 26, Close));
                 return card;
             }
-            var cancel = Button("Cancel", 17, Look.Ink, Look.Button, 52, 26, Close);
+            var cancel = Button("Cancel", 17, Look.Ink, IOSPill, 52, 26, Close);
             cancel.style.marginTop = 8;
             card.Add(Button("Submit", 17, Look.OnAccent, Look.Accent, 52, 26, Close));
             card.Add(cancel);
