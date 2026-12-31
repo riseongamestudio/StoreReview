@@ -2,7 +2,7 @@
 
 ## [1.1.1] - 2026-12-31
 
-- The Editor rating card uses the measured iOS glass and pill contrast; Android keeps the Google Play review flow.
+- The Editor rating card uses the measured iOS glass and pill contrast; Android's card has Google Play's current blue and rounded buttons.
 
 ## [1.1.0] - 2026-12-24
 

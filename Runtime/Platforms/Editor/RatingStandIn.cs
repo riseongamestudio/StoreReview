@@ -83,8 +83,8 @@ namespace RiseOn.StoreReview.Platforms.Editor {
                 sheet.Add(field);
             }
 
-            var cancel = Button(stars > 0 ? "Cancel" : "Not now", 15, Look.Accent, Color.clear, 44, 8, Close, Look.Rule);
-            var submit = Button("Submit", 15, Look.OnAccent, Look.Accent, 44, 8, () => {
+            var cancel = Button(stars > 0 ? "Cancel" : "Not now", 15, Look.Accent, Color.clear, 44, 22, Close, Look.Rule);
+            var submit = Button("Submit", 15, Look.OnAccent, Look.Accent, 44, 22, () => {
                 submitted = true;
                 Redraw();
             });
